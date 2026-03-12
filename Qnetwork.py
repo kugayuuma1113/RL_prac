@@ -101,7 +101,7 @@ class DQNAgent:
 env = gym.make("CartPole-v1")
 agent = DQNAgent(state_size=4, action_size=2)
 
-for episode in range(200):
+for episode in range(500):
     state, _ = env.reset()
     score = 0
     for t in range(200):
@@ -114,7 +114,7 @@ for episode in range(200):
         score += reward
         if done: break
     
-    agent.epsilon = max(0.01, agent.epsilon * 0.999) # 徐々に冒険を減らす
+    agent.epsilon = max(0.01, agent.epsilon * 0.95) # 徐々に冒険を減らす
     if episode % 10 == 0:
         print(f"Episode {episode}, Score: {score}")
 
